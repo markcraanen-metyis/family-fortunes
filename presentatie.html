@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pisang Feud - Presentatiescherm">
+    <title>Pisang Feud — Presentatie</title>
+
+    <!-- Unique Icon Library (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            cursor: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="presentation-container" id="presentation">
+        <!-- LED Dot Grid Background -->
+        <div class="led-background">
+            <canvas id="led-canvas"></canvas>
+        </div>
+
+        <!-- Stage light effects -->
+        <div class="stage-lights"></div>
+
+        <!-- Golden Arch around the board -->
+        <div class="golden-arch" id="golden-arch"></div>
+
+        <!-- Title Screen -->
+        <div class="title-screen" id="title-screen">
+            <div class="feud-logo">
+                <div class="feud-logo-inner">
+                    <div class="feud-logo-dots"></div>
+                    <div class="feud-word feud-text-pisang">
+                        <span class="feud-letter large" data-text="P">P</span>
+                        <span class="feud-letter" data-text="ISAN">ISAN</span>
+                        <span class="feud-letter large" data-text="G">G</span>
+                    </div>
+                    <div class="feud-word feud-text-feud">
+                        <span class="feud-letter large" data-text="F">F</span>
+                        <span class="feud-letter" data-text="EUD">EUD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen"
+            style="display: none; width: 100%; flex-direction: column; align-items: center; padding: 2rem;">
+
+            <!-- Question -->
+            <div class="question-text" id="question-display"></div>
+
+            <!-- Board Wrapper with score on top -->
+            <div class="board-wrapper">
+                <!-- Score counter on top of board -->
+                <div class="board-score-display">
+                    <div class="board-score-value" id="round-points-value">0</div>
+                </div>
+
+                <!-- Answer Board -->
+                <div class="answer-board" id="answer-board">
+                    <!-- Answers will be injected here -->
+                </div>
+            </div>
+
+            <!-- Team Scores -->
+            <div class="scores-section">
+                <div class="team-score">
+                    <span class="team-name" id="team1-name">Team 1</span>
+                    <span class="team-points" id="team1-score">0</span>
+                </div>
+                <div class="team-score">
+                    <span class="team-name" id="team2-name">Team 2</span>
+                    <span class="team-points" id="team2-score">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scores Screen -->
+        <div id="scores-screen"
+            style="display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="scores-screen-wrapper">
+                <div class="scores-title">
+                    <i class="ph-duotone ph-trophy"></i>
+                    HUIDIGE TUSSENSTAND
+                    <i class="ph-duotone ph-trophy"></i>
+                </div>
+
+                <div class="scores-display-grid">
+                    <div class="score-team-card">
+                        <div class="score-team-card-name" id="display-score-team1-name">Team 1</div>
+                        <div class="score-team-card-value" id="display-score-team1-value">0</div>
+                    </div>
+
+                    <div class="score-vs">VS</div>
+
+                    <div class="score-team-card">
+                        <div class="score-team-card-name" id="display-score-team2-name">Team 2</div>
+                        <div class="score-team-card-value" id="display-score-team2-value">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strike Overlay -->
+        <div class="strikes-container" id="strikes-container">
+            <i class="ph-bold ph-x strike-x"></i>
+            <i class="ph-bold ph-x strike-x"></i>
+            <i class="ph-bold ph-x strike-x"></i>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="game.js"></script>
+    <script src="presentatie.js"></script>
+</body>
+
+</html>

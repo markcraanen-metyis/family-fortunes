@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pisang Feud - Bedieningspaneel">
+    <title>Pisang Feud — Bediening</title>
+
+    <!-- Unique Icon Library (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="control-container">
+        <!-- Top Bar -->
+        <div class="control-topbar">
+            <span class="control-topbar-title"><i class="ph-duotone ph-game-controller"
+                    style="color: var(--ff-yellow); margin-right: 8px;"></i>Pisang Feud — Bediening</span>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <button class="sound-toggle active" id="btn-sound" title="Geluid aan/uit">
+                    <i class="ph-duotone ph-speaker-high" style="margin-right: 6px; font-size: 1.2rem;"></i>Geluid
+                </button>
+                <div class="connection-status">
+                    <div class="connection-dot"></div>
+                    Verbonden
+                </div>
+            </div>
+        </div>
+
+        <div class="control-layout">
+            <!-- Sidebar: Round List -->
+            <div class="control-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Rondes</div>
+                    <div class="round-list" id="round-list">
+                        <!-- Round items injected here -->
+                    </div>
+                    <div class="round-management" style="margin-top: 0.5rem;">
+                        <button class="btn-add-round" id="btn-add-round">+ Nieuwe Ronde</button>
+                    </div>
+                </div>
+
+                <!-- Score Controls in Sidebar -->
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Scores</div>
+                    <div class="score-controls" id="score-controls">
+                        <!-- Score controls injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Area -->
+            <div class="control-main">
+                <!-- Screen Control -->
+                <div class="control-card">
+                    <div class="control-card-title"><i class="ph-duotone ph-television-simple"
+                            style="color: var(--ff-yellow); margin-right: 6px;"></i>Scherm Bediening</div>
+                    <div class="control-actions">
+                        <button class="btn-action btn-title-screen" id="btn-show-title">
+                            <i class="ph-duotone ph-star" style="margin-right: 6px; font-size: 1.2rem;"></i>Titelscherm
+                        </button>
+                        <button class="btn-action btn-title-screen" id="btn-show-game"
+                            style="background: rgba(46, 204, 113, 0.15); border-color: rgba(46, 204, 113, 0.4); color: #2ecc71;">
+                            <i class="ph-duotone ph-target" style="margin-right: 6px; font-size: 1.2rem;"></i>Spelscherm
+                        </button>
+                        <button class="btn-action btn-title-screen" id="btn-show-scores"
+                            style="background: rgba(255, 204, 0, 0.15); border-color: rgba(255, 204, 0, 0.4); color: var(--ff-yellow);">
+                            <i class="ph-duotone ph-trophy"
+                                style="margin-right: 6px; font-size: 1.2rem;"></i>Tussenstand
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question & Answers Editor -->
+                <div class="control-card">
+                    <div class="control-card-title"><i class="ph-duotone ph-note-pencil"
+                            style="color: var(--ff-yellow); margin-right: 6px;"></i>Vraag & Antwoorden</div>
+
+                    <div class="question-input-group">
+                        <label for="question-input">Vraag</label>
+                        <input type="text" class="question-input" id="question-input"
+                            placeholder="Typ de vraag hier..." />
+                    </div>
+
+                    <!-- Answers Count Selector -->
+                    <div class="answers-count-section">
+                        <span class="answers-count-label">Antwoorden:</span>
+                        <div class="answers-count-btns" id="answers-count-btns">
+                            <!-- 3-10 buttons injected -->
+                        </div>
+                    </div>
+
+                    <!-- Multiplier -->
+                    <div class="multiplier-section" style="margin-bottom: var(--gap-md);">
+                        <span class="multiplier-label">Punten Multiplier:</span>
+                        <div class="multiplier-btns" id="multiplier-btns">
+                            <button class="multiplier-btn active" data-mult="1">×1</button>
+                            <button class="multiplier-btn" data-mult="2">×2</button>
+                            <button class="multiplier-btn" data-mult="3">×3</button>
+                        </div>
+                    </div>
+
+                    <div class="control-answer-grid" id="answer-grid">
+                        <!-- Answer rows injected here -->
+                    </div>
+                </div>
+
+                <!-- Game Actions -->
+                <div class="control-card">
+                    <div class="control-card-title"><i class="ph-duotone ph-clapperboard"
+                            style="color: var(--ff-yellow); margin-right: 6px;"></i>Acties</div>
+                    <div class="control-actions">
+                        <button class="btn-action btn-strike" id="btn-strike">
+                            <i class="ph-bold ph-x" style="margin-right: 6px;"></i>Strike
+                        </button>
+                        <button class="btn-action btn-clear-strikes" id="btn-clear-strikes">
+                            <i class="ph-bold ph-arrow-counter-clockwise" style="margin-right: 6px;"></i>Strikes Wissen
+                        </button>
+                        <button class="btn-action btn-reveal-all" id="btn-reveal-all">
+                            <i class="ph-bold ph-eye" style="margin-right: 6px;"></i>Alles Onthullen
+                        </button>
+                        <button class="btn-action btn-clear-strikes" id="btn-delete-round">
+                            <i class="ph-bold ph-trash" style="margin-right: 6px;"></i>Ronde Verwijderen
+                        </button>
+                    </div>
+                    <div style="margin-top: var(--gap-md); display: flex; gap: var(--gap-sm);">
+                        <button class="btn-action btn-clear-strikes" id="btn-award-team1" style="flex: 1;">
+                            <i class="ph-duotone ph-trophy"
+                                style="color: var(--ff-yellow); margin-right: 6px;"></i>Punten → Team 1
+                        </button>
+                        <button class="btn-action btn-clear-strikes" id="btn-award-team2" style="flex: 1;">
+                            <i class="ph-duotone ph-trophy"
+                                style="color: var(--ff-yellow); margin-right: 6px;"></i>Punten → Team 2
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="control-card" style="border-color: rgba(230, 57, 70, 0.15);">
+                    <div class="control-card-title" style="color: rgba(230, 57, 70, 0.7);"><i
+                            class="ph-duotone ph-warning-circle" style="margin-right: 6px;"></i>Reset</div>
+                    <button class="btn-action btn-strike" id="btn-reset-game">
+                        <i class="ph-bold ph-arrows-clockwise" style="margin-right: 6px;"></i>Volledig Spel Resetten
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="game.js"></script>
+    <script src="bediening.js"></script>
+</body>
+
+</html>
